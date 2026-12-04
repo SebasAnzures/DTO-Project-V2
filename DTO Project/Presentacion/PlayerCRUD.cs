@@ -22,7 +22,8 @@ namespace DTO_Project.Presentacion
             InitializeComponent();
             HideAll();
             dgShow();
-
+            dataGridView1.ReadOnly = true;
+            dgUpdate.ReadOnly = true;
         }
 
         private void btnCreate_Click(object sender, EventArgs e)
@@ -68,6 +69,7 @@ namespace DTO_Project.Presentacion
             dataGridView1.Visible = true;
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = new DataPlayer().GetAllPlayers();
+            OrderDGIndex();
         }
 
         private void btnRead_Click(object sender, EventArgs e)
@@ -92,6 +94,7 @@ namespace DTO_Project.Presentacion
             cbUPlayer.ValueMember = "Id";
             dgUpdate.DataSource = null;
             dgUpdate.DataSource = new DataPlayer().GetAllPlayers();
+            OrderDGUpdate();
 
         }
 
@@ -103,6 +106,14 @@ namespace DTO_Project.Presentacion
             dgUpdate.Visible = true;
             btnDDelete.Visible = true;
             dgUpdate.DataSource = null;
+
+            cbUPlayer.DataSource = new DataPlayer().GetAllPlayers();
+            cbUPlayer.DisplayMember = "Name";
+            cbUPlayer.ValueMember = "Id";
+            dgUpdate.DataSource = null;
+            dgUpdate.DataSource = new DataPlayer().GetAllPlayers();
+
+            OrderDGUpdate();
         }
 
         private void btnCPlayer_Click(object sender, EventArgs e)
@@ -181,12 +192,60 @@ namespace DTO_Project.Presentacion
             cbUPlayer.ValueMember = "Id";
             dgUpdate.DataSource = null;
             dgUpdate.DataSource = new DataPlayer().GetAllPlayers();
+
+            OrderDGUpdate();
         }
 
         private void btnCClean_Click(object sender, EventArgs e)
         {
             cleanAdd();
-            
+
+        }
+
+        private void btnDDelete_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int id = (int)cbUPlayer.SelectedValue;
+                var playerToDelete = new DataPlayer().GetAllPlayers().FirstOrDefault(p => p.Id == id);
+                if (playerToDelete != null)
+                {
+                    using (var context = new DTO_Project.Context.AppDbContext())
+                    {
+                        context.Players.Remove(playerToDelete);
+                        context.SaveChanges();
+                    }
+                    MessageBox.Show("Player deleted successfully!");
+                    cleanUpdate();
+                }
+                else
+                {
+                    throw new ArgumentException("Selected player not found.");
+                }
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An unexpected error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void OrderDGIndex()
+        {
+            dataGridView1.Columns["Alive"].DisplayIndex = 0;
+            dataGridView1.Columns["Name"].DisplayIndex = 1;
+            dataGridView1.Columns["Nivel"].DisplayIndex = 2;
+            dataGridView1.Columns["Id"].Visible = false;
+        }
+        private void OrderDGUpdate()
+        {
+            dgUpdate.Columns["Alive"].DisplayIndex = 0;
+            dgUpdate.Columns["Name"].DisplayIndex = 1;
+            dgUpdate.Columns["Nivel"].DisplayIndex = 2;
+            dgUpdate.Columns["Id"].Visible = false;
         }
     }
 }

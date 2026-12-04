@@ -264,6 +264,7 @@
             btnDDelete.TabIndex = 21;
             btnDDelete.Text = "Delete PLayer";
             btnDDelete.UseVisualStyleBackColor = true;
+            btnDDelete.Click += btnDDelete_Click;
             // 
             // PlayerCRUD
             // 
