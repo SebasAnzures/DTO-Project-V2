@@ -120,6 +120,7 @@ namespace DTO_Project.Presentacion
         {
             try
             {
+                errorProvider1.Clear();
                 Player player = new Player
                 {
                     Name = txtCName.Text,
@@ -130,7 +131,7 @@ namespace DTO_Project.Presentacion
                     Gold = 100,
                     Alive = true
                 };
-                if (new PlayerValidations().ValidatePlayer(player))
+                if (new PlayerValidations().ValidatePlayer(player, errorProvider1, txtCName, lbCStats))
                 {
                     dataPlayer.SavePlayer(player);
                     MessageBox.Show("Player created successfully!");
@@ -182,6 +183,7 @@ namespace DTO_Project.Presentacion
             numCHp.Value = 1;
             numCAtk.Value = 1;
             numCDef.Value = 1;
+            errorProvider1.Clear();
         }
 
         public void cleanUpdate()
