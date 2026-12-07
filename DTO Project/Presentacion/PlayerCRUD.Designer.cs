@@ -293,6 +293,7 @@
             Controls.Add(btnRead);
             Controls.Add(btnCreate);
             Controls.Add(dataGridView1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "PlayerCRUD";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Players";

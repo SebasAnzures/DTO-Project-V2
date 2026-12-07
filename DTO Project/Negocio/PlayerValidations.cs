@@ -45,7 +45,7 @@ namespace DTO_Project.Negocio
                 errorProvider.SetError(txtName, "A player with this name already exists.");
                 throw new ArgumentException("A player with this name already exists.");
             }
-            int maxStats = 10;
+            int maxStats = 25;
             int playerStatsSum = player.Hp + player.Atk + player.Def;
             if (playerStatsSum > maxStats)
             {

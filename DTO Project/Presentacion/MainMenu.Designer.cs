@@ -34,8 +34,8 @@
             button4 = new Button();
             button5 = new Button();
             button6 = new Button();
-            button7 = new Button();
-            button8 = new Button();
+            btnElement = new Button();
+            btnEnemy = new Button();
             btnPlayer = new Button();
             SuspendLayout();
             // 
@@ -94,23 +94,25 @@
             button6.Text = "button6";
             button6.UseVisualStyleBackColor = true;
             // 
-            // button7
+            // btnElement
             // 
-            button7.Location = new Point(12, 286);
-            button7.Name = "button7";
-            button7.Size = new Size(300, 100);
-            button7.TabIndex = 19;
-            button7.Text = "button7";
-            button7.UseVisualStyleBackColor = true;
+            btnElement.Location = new Point(12, 286);
+            btnElement.Name = "btnElement";
+            btnElement.Size = new Size(300, 100);
+            btnElement.TabIndex = 19;
+            btnElement.Text = "Elements";
+            btnElement.UseVisualStyleBackColor = true;
+            btnElement.Click += btnElement_Click;
             // 
-            // button8
+            // btnEnemy
             // 
-            button8.Location = new Point(12, 180);
-            button8.Name = "button8";
-            button8.Size = new Size(300, 100);
-            button8.TabIndex = 20;
-            button8.Text = "button8";
-            button8.UseVisualStyleBackColor = true;
+            btnEnemy.Location = new Point(12, 180);
+            btnEnemy.Name = "btnEnemy";
+            btnEnemy.Size = new Size(300, 100);
+            btnEnemy.TabIndex = 20;
+            btnEnemy.Text = "Enemies";
+            btnEnemy.UseVisualStyleBackColor = true;
+            btnEnemy.Click += btnEnemy_Click;
             // 
             // btnPlayer
             // 
@@ -128,8 +130,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1904, 1041);
             Controls.Add(btnPlayer);
-            Controls.Add(button8);
-            Controls.Add(button7);
+            Controls.Add(btnEnemy);
+            Controls.Add(btnElement);
             Controls.Add(button6);
             Controls.Add(button5);
             Controls.Add(button4);
@@ -155,8 +157,8 @@
         private Button button4;
         private Button button5;
         private Button button6;
-        private Button button7;
-        private Button button8;
+        private Button btnElement;
+        private Button btnEnemy;
         private Button btnPlayer;
     }
 }

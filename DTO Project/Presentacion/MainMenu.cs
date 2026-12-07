@@ -30,5 +30,19 @@ namespace DTO_Project
             playerCRUD.MdiParent = this;
             playerCRUD.Show();
         }
+
+        private void btnEnemy_Click(object sender, EventArgs e)
+        {
+            EnemyCRUD enemyCRUD = new EnemyCRUD();
+            enemyCRUD.MdiParent = this;
+            enemyCRUD.Show();
+        }
+
+        private void btnElement_Click(object sender, EventArgs e)
+        {
+            ElementCRUD elementCRUD = new ElementCRUD();
+            elementCRUD.MdiParent = this;
+            elementCRUD.Show();
+        }
     }
 }
