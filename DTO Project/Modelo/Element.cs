@@ -4,6 +4,7 @@ using System.Text;
 
 namespace DTO_Project.Modelo
 {
+    // Objeto de Elemento
     internal class Element
     {
         public int Id { get; set; }

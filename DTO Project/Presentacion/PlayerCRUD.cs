@@ -16,7 +16,9 @@ namespace DTO_Project.Presentacion
 {
     public partial class PlayerCRUD : Form
     {
+        //Crea una instance de la clase DataPlayer para acceder a los métodos de la capa de datos
         DataPlayer dataPlayer = new DataPlayer();
+        //Configuracion inicial del formulario
         public PlayerCRUD()
         {
             InitializeComponent();
@@ -25,7 +27,7 @@ namespace DTO_Project.Presentacion
             dataGridView1.ReadOnly = true;
             dgUpdate.ReadOnly = true;
         }
-
+        //Muestra el formulario de creación de jugador
         private void btnCreate_Click(object sender, EventArgs e)
         {
             HideAll();
@@ -41,7 +43,7 @@ namespace DTO_Project.Presentacion
             btnCPlayer.Visible = true;
             btnCClean.Visible = true;
         }
-
+        //Oculta todos los controles del formulario
         private void HideAll()
         {
             dataGridView1.Visible = false;
@@ -63,7 +65,7 @@ namespace DTO_Project.Presentacion
             dgUpdate.Visible = false;
             btnDDelete.Visible = false;
         }
-
+        //Muestra el DataGridView con todos los jugadores
         private void dgShow()
         {
             dataGridView1.Visible = true;
@@ -71,13 +73,13 @@ namespace DTO_Project.Presentacion
             dataGridView1.DataSource = new DataPlayer().GetAllPlayers();
             OrderDGIndex();
         }
-
+        //Muestra el formulario de lectura de jugadores
         private void btnRead_Click(object sender, EventArgs e)
         {
             HideAll();
             dgShow();
         }
-
+        //Muestra el formulario de actualización de jugador
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             HideAll();
@@ -97,7 +99,7 @@ namespace DTO_Project.Presentacion
             OrderDGUpdate();
 
         }
-
+        //Muestra el formulario de eliminación de jugador
         private void btnDelete_Click(object sender, EventArgs e)
         {
             HideAll();
@@ -115,7 +117,7 @@ namespace DTO_Project.Presentacion
 
             OrderDGUpdate();
         }
-
+        //Evento que se ejecuta al hacer clic en el botón de crear jugador
         private void btnCPlayer_Click(object sender, EventArgs e)
         {
             try
@@ -148,7 +150,7 @@ namespace DTO_Project.Presentacion
             }
 
         }
-
+        //Evento que se ejecuta al hacer clic en el botón de actualizar jugador
         private void btnUUpdate_Click(object sender, EventArgs e)
         {
             try
@@ -176,7 +178,7 @@ namespace DTO_Project.Presentacion
                 MessageBox.Show($"An unexpected error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
+        //Limpia los campos del formulario de creación de jugador
         public void cleanAdd()
         {
             txtCName.Text = "";
@@ -185,7 +187,7 @@ namespace DTO_Project.Presentacion
             numCDef.Value = 1;
             errorProvider1.Clear();
         }
-
+        //Limpia los campos del formulario de actualización de jugador
         public void cleanUpdate()
         {
             txtUName.Text = "";
@@ -197,13 +199,13 @@ namespace DTO_Project.Presentacion
 
             OrderDGUpdate();
         }
-
+        //Limpia los campos del formulario de creación de jugador
         private void btnCClean_Click(object sender, EventArgs e)
         {
             cleanAdd();
 
         }
-
+        //Limpia los campos del formulario de actualización de jugador
         private void btnDDelete_Click(object sender, EventArgs e)
         {
             try
@@ -234,7 +236,7 @@ namespace DTO_Project.Presentacion
                 MessageBox.Show($"An unexpected error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
+        //Ordena las columnas del DataGridView de índice
         private void OrderDGIndex()
         {
             dataGridView1.Columns["Alive"].DisplayIndex = 0;
@@ -242,6 +244,7 @@ namespace DTO_Project.Presentacion
             dataGridView1.Columns["Nivel"].DisplayIndex = 2;
             dataGridView1.Columns["Id"].Visible = false;
         }
+        //Ordena las columnas del DataGridView de actualización
         private void OrderDGUpdate()
         {
             dgUpdate.Columns["Alive"].DisplayIndex = 0;

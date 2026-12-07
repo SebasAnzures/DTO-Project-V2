@@ -28,50 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
+            btnCreate = new Button();
+            dgElementIndex = new DataGridView();
             button2 = new Button();
             button3 = new Button();
             button4 = new Button();
-            dgElementIndex = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dgElementIndex).BeginInit();
             SuspendLayout();
             // 
-            // button1
+            // btnCreate
             // 
-            button1.Location = new Point(12, 466);
-            button1.Name = "button1";
-            button1.Size = new Size(112, 23);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(400, 466);
-            button2.Name = "button2";
-            button2.Size = new Size(112, 23);
-            button2.TabIndex = 1;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            button3.Location = new Point(130, 466);
-            button3.Name = "button3";
-            button3.Size = new Size(112, 23);
-            button3.TabIndex = 2;
-            button3.Text = "button3";
-            button3.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            button4.Location = new Point(282, 466);
-            button4.Name = "button4";
-            button4.Size = new Size(112, 23);
-            button4.TabIndex = 3;
-            button4.Text = "button4";
-            button4.UseVisualStyleBackColor = true;
+            btnCreate.Location = new Point(12, 466);
+            btnCreate.Name = "btnCreate";
+            btnCreate.Size = new Size(120, 23);
+            btnCreate.TabIndex = 0;
+            btnCreate.Text = "button1";
+            btnCreate.UseVisualStyleBackColor = true;
+            btnCreate.Click += button1_Click;
             // 
             // dgElementIndex
             // 
@@ -81,16 +54,43 @@
             dgElementIndex.Size = new Size(500, 448);
             dgElementIndex.TabIndex = 4;
             // 
+            // button2
+            // 
+            button2.Location = new Point(138, 466);
+            button2.Name = "button2";
+            button2.Size = new Size(120, 23);
+            button2.TabIndex = 5;
+            button2.Text = "button2";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(392, 466);
+            button3.Name = "button3";
+            button3.Size = new Size(120, 23);
+            button3.TabIndex = 6;
+            button3.Text = "button3";
+            button3.UseVisualStyleBackColor = true;
+            // 
+            // button4
+            // 
+            button4.Location = new Point(266, 466);
+            button4.Name = "button4";
+            button4.Size = new Size(120, 23);
+            button4.TabIndex = 7;
+            button4.Text = "button4";
+            button4.UseVisualStyleBackColor = true;
+            // 
             // ElementCRUD
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(524, 501);
-            Controls.Add(dgElementIndex);
             Controls.Add(button4);
             Controls.Add(button3);
             Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(dgElementIndex);
+            Controls.Add(btnCreate);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "ElementCRUD";
             StartPosition = FormStartPosition.CenterScreen;
@@ -101,10 +101,10 @@
 
         #endregion
 
-        private Button button1;
+        private Button btnCreate;
+        private DataGridView dgElementIndex;
         private Button button2;
         private Button button3;
         private Button button4;
-        private DataGridView dgElementIndex;
     }
 }
