@@ -29,11 +29,11 @@
         private void InitializeComponent()
         {
             btnExit = new Button();
-            button2 = new Button();
-            button3 = new Button();
-            button4 = new Button();
-            button5 = new Button();
-            button6 = new Button();
+            btnStats = new Button();
+            btnShop = new Button();
+            btnBattle = new Button();
+            btnInventory = new Button();
+            btnItems = new Button();
             btnElement = new Button();
             btnEnemy = new Button();
             btnPlayer = new Button();
@@ -49,50 +49,51 @@
             btnExit.UseVisualStyleBackColor = true;
             btnExit.Click += btnExit_Click_1;
             // 
-            // button2
+            // btnStats
             // 
-            button2.Location = new Point(12, 816);
-            button2.Name = "button2";
-            button2.Size = new Size(300, 100);
-            button2.TabIndex = 14;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
+            btnStats.Location = new Point(12, 816);
+            btnStats.Name = "btnStats";
+            btnStats.Size = new Size(300, 100);
+            btnStats.TabIndex = 14;
+            btnStats.Text = "Stats";
+            btnStats.UseVisualStyleBackColor = true;
             // 
-            // button3
+            // btnShop
             // 
-            button3.Location = new Point(12, 710);
-            button3.Name = "button3";
-            button3.Size = new Size(300, 100);
-            button3.TabIndex = 15;
-            button3.Text = "button3";
-            button3.UseVisualStyleBackColor = true;
+            btnShop.Location = new Point(12, 710);
+            btnShop.Name = "btnShop";
+            btnShop.Size = new Size(300, 100);
+            btnShop.TabIndex = 15;
+            btnShop.Text = "Shop";
+            btnShop.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // btnBattle
             // 
-            button4.Location = new Point(12, 604);
-            button4.Name = "button4";
-            button4.Size = new Size(300, 100);
-            button4.TabIndex = 16;
-            button4.Text = "button4";
-            button4.UseVisualStyleBackColor = true;
+            btnBattle.Location = new Point(12, 604);
+            btnBattle.Name = "btnBattle";
+            btnBattle.Size = new Size(300, 100);
+            btnBattle.TabIndex = 16;
+            btnBattle.Text = "Battle!";
+            btnBattle.UseVisualStyleBackColor = true;
             // 
-            // button5
+            // btnInventory
             // 
-            button5.Location = new Point(12, 498);
-            button5.Name = "button5";
-            button5.Size = new Size(300, 100);
-            button5.TabIndex = 17;
-            button5.Text = "button5";
-            button5.UseVisualStyleBackColor = true;
+            btnInventory.Location = new Point(12, 498);
+            btnInventory.Name = "btnInventory";
+            btnInventory.Size = new Size(300, 100);
+            btnInventory.TabIndex = 17;
+            btnInventory.Text = "Inventory";
+            btnInventory.UseVisualStyleBackColor = true;
             // 
-            // button6
+            // btnItems
             // 
-            button6.Location = new Point(12, 392);
-            button6.Name = "button6";
-            button6.Size = new Size(300, 100);
-            button6.TabIndex = 18;
-            button6.Text = "button6";
-            button6.UseVisualStyleBackColor = true;
+            btnItems.Location = new Point(12, 392);
+            btnItems.Name = "btnItems";
+            btnItems.Size = new Size(300, 100);
+            btnItems.TabIndex = 18;
+            btnItems.Text = "Items";
+            btnItems.UseVisualStyleBackColor = true;
+            btnItems.Click += btnItems_Click;
             // 
             // btnElement
             // 
@@ -132,11 +133,11 @@
             Controls.Add(btnPlayer);
             Controls.Add(btnEnemy);
             Controls.Add(btnElement);
-            Controls.Add(button6);
-            Controls.Add(button5);
-            Controls.Add(button4);
-            Controls.Add(button3);
-            Controls.Add(button2);
+            Controls.Add(btnItems);
+            Controls.Add(btnInventory);
+            Controls.Add(btnBattle);
+            Controls.Add(btnShop);
+            Controls.Add(btnStats);
             Controls.Add(btnExit);
             IsMdiContainer = true;
             MaximumSize = new Size(1920, 1080);
@@ -152,11 +153,11 @@
         #endregion
 
         private Button btnExit;
-        private Button button2;
-        private Button button3;
-        private Button button4;
-        private Button button5;
-        private Button button6;
+        private Button btnStats;
+        private Button btnShop;
+        private Button btnBattle;
+        private Button btnInventory;
+        private Button btnItems;
         private Button btnElement;
         private Button btnEnemy;
         private Button btnPlayer;

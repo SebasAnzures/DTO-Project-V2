@@ -280,14 +280,17 @@ namespace DTO_Project.Presentacion
             try
             {
                 errorProvider1.Clear();
-                if (cbName.SelectedItem is Element selectedElement)
+                if (MessageBox.Show("Are you sure you want to delete this element?", "Confirm Delete", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
-                    if (validations.isElementDeletable(selectedElement.Id, errorProvider1, cbName))
+                    if (cbName.SelectedItem is Element selectedElement)
                     {
-                        dataElement.DeleteElement(selectedElement.Id);
-                        dgCRUDShow();
-                        cbFill();
-                        cleanAll();
+                        if (validations.isElementDeletable(selectedElement.Id, errorProvider1, cbName))
+                        {
+                            dataElement.DeleteElement(selectedElement.Id);
+                            dgCRUDShow();
+                            cbFill();
+                            cleanAll();
+                        }
                     }
                 }
             }

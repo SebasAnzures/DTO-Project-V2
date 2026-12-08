@@ -19,7 +19,7 @@ namespace DTO_Project
         }
 
 
-        
+
         private void MainMenu_Load(object sender, EventArgs e)
         {
 
@@ -50,6 +50,16 @@ namespace DTO_Project
             ElementCRUD elementCRUD = new ElementCRUD();
             elementCRUD.MdiParent = this;
             elementCRUD.Show();
+        }
+
+        private void btnItems_Click(object sender, EventArgs e)
+        {
+            var existingForm = Application.OpenForms.OfType<ItemCRUD>().FirstOrDefault();
+            existingForm?.Close();
+            ItemCRUD itemCRUD = new ItemCRUD();
+            itemCRUD.MdiParent = this;
+            itemCRUD.Show();
+
         }
     }
 }

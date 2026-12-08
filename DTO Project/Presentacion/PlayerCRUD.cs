@@ -210,21 +210,24 @@ namespace DTO_Project.Presentacion
         {
             try
             {
-                int id = (int)cbUPlayer.SelectedValue;
-                var playerToDelete = new DataPlayer().GetAllPlayers().FirstOrDefault(p => p.Id == id);
-                if (playerToDelete != null)
+                if (MessageBox.Show("Are you sure you want to delete this player?", "Confirm Delete", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
-                    using (var context = new DTO_Project.Context.AppDbContext())
+                    int id = (int)cbUPlayer.SelectedValue;
+                    var playerToDelete = new DataPlayer().GetAllPlayers().FirstOrDefault(p => p.Id == id);
+                    if (playerToDelete != null)
                     {
-                        context.Players.Remove(playerToDelete);
-                        context.SaveChanges();
+                        using (var context = new DTO_Project.Context.AppDbContext())
+                        {
+                            context.Players.Remove(playerToDelete);
+                            context.SaveChanges();
+                        }
+                        MessageBox.Show("Player deleted successfully!");
+                        cleanUpdate();
                     }
-                    MessageBox.Show("Player deleted successfully!");
-                    cleanUpdate();
-                }
-                else
-                {
-                    throw new ArgumentException("Selected player not found.");
+                    else
+                    {
+                        throw new ArgumentException("Selected player not found.");
+                    }
                 }
             }
             catch (ArgumentException ex)

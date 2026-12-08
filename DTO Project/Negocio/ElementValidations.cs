@@ -29,7 +29,7 @@ namespace DTO_Project.Negocio
         {
             DataElement dataElement = new DataElement();
             List<Element> elements = dataElement.GetAllElements();
-            MessageBox.Show($"Current amount of elements: {elements.Count}");
+            
             if (elements.Count <= 3)
             {
                 return false;
@@ -49,6 +49,15 @@ namespace DTO_Project.Negocio
                     element.ResistanceId = element.Id; // Asignar el ID del elemento a sí mismo
                     element.NullId = element.Id; // Asignar el ID del elemento a sí mismo
                     dataElement.UpdateElement(element); // Actualizar el elemento en la base de datos)
+                }
+            }
+            List<Enemy> enemies = new DataEnemy().GetAllEnemies();
+            foreach (var enemy in enemies)
+            {
+                if (enemy.ElementId == elementId)
+                {
+                    enemy.ElementId = enemy.ElementId; // Asignar el ID del elemento a sí mismo
+                    new DataEnemy().UpdateEnemy(enemy); // Actualizar el enemigo en la base de datos
                 }
             }
             return true; // El elemento no está vinculado a ningún otro elemento
