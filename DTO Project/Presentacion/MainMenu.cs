@@ -61,5 +61,14 @@ namespace DTO_Project
             itemCRUD.Show();
 
         }
+
+        private void btnInventory_Click(object sender, EventArgs e)
+        {
+            var existingForm = Application.OpenForms.OfType<Inventory>().FirstOrDefault();
+            existingForm?.Close();
+            Inventory inventory = new Inventory();
+            inventory.MdiParent = this;
+            inventory.Show();
+        }
     }
 }

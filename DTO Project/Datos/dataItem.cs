@@ -37,5 +37,48 @@ namespace DTO_Project.Datos
                 return itemDTOs;
             }
         }
+
+        public void SaveItem(string name, int type, int value)
+        {
+            using (var context = new AppDbContext())
+            {
+                var item = new Item
+                {
+                    Name = name,
+                    Type = type,
+                    Value = value
+                };
+                context.Items.Add(item);
+                context.SaveChanges();
+            }
+        }
+
+        public void UpdateItem(int id, string name, int type, int value)
+        {
+            using (var context = new AppDbContext())
+            {
+                var item = context.Items.Find(id);
+                if (item != null)
+                {
+                    item.Name = name;
+                    item.Type = type;
+                    item.Value = value;
+                    context.SaveChanges();
+                }
+            }
+        }
+
+        public void DeleteItem(int id)
+        {
+            using (var context = new AppDbContext())
+            {
+                var item = context.Items.Find(id);
+                if (item != null)
+                {
+                    context.Items.Remove(item);
+                    context.SaveChanges();
+                }
+            }
+        }
     }
 }

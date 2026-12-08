@@ -181,6 +181,7 @@
             cbItem.Name = "cbItem";
             cbItem.Size = new Size(248, 23);
             cbItem.TabIndex = 13;
+            cbItem.SelectedIndexChanged += cbItem_SelectedIndexChanged;
             // 
             // btnAddItem
             // 
@@ -190,6 +191,7 @@
             btnAddItem.TabIndex = 14;
             btnAddItem.Text = "Add Item";
             btnAddItem.UseVisualStyleBackColor = true;
+            btnAddItem.Click += btnAddItem_Click;
             // 
             // btnClear
             // 
@@ -199,6 +201,7 @@
             btnClear.TabIndex = 15;
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // btnUpdateItem
             // 
@@ -208,6 +211,7 @@
             btnUpdateItem.TabIndex = 16;
             btnUpdateItem.Text = "Update Item";
             btnUpdateItem.UseVisualStyleBackColor = true;
+            btnUpdateItem.Click += btnUpdateItem_Click;
             // 
             // btnDeleteItem
             // 
@@ -217,6 +221,7 @@
             btnDeleteItem.TabIndex = 17;
             btnDeleteItem.Text = "Delete item";
             btnDeleteItem.UseVisualStyleBackColor = true;
+            btnDeleteItem.Click += btnDeleteItem_Click;
             // 
             // ItemCRUD
             // 

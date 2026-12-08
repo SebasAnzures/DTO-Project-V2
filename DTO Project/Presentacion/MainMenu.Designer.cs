@@ -84,6 +84,7 @@
             btnInventory.TabIndex = 17;
             btnInventory.Text = "Inventory";
             btnInventory.UseVisualStyleBackColor = true;
+            btnInventory.Click += btnInventory_Click;
             // 
             // btnItems
             // 

@@ -20,6 +20,7 @@ namespace DTO_Project.Presentacion
         public ElementCRUD()
         {
             InitializeComponent();
+            failSafe();
             dgElementIndex.ReadOnly = true;
             dgCRUD.ReadOnly = true;
             hideAll();
@@ -297,6 +298,20 @@ namespace DTO_Project.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void failSafe()
+        {
+            if (!validations.ValidateMinimumElements())
+            {
+                Element Grass = new Element { Name = "Grass", AdvantageId = 2, ResistanceId = 2, NullId = 1 };
+                Element Water = new Element { Name = "Water", AdvantageId = 3, ResistanceId = 3, NullId = 2 };
+                Element Fire = new Element { Name = "Fire", AdvantageId = 1, ResistanceId = 1, NullId = 3 };
+
+                dataElement.SaveElement(Grass);
+                dataElement.SaveElement(Water);
+                dataElement.SaveElement(Fire);
             }
         }
     }

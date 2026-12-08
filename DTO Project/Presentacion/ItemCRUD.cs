@@ -6,6 +6,8 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using DTO_Project.Datos;
+using DTO_Project.Modelo;
+using DTO_Project.Negocio;
 
 namespace DTO_Project.Presentacion
 {
@@ -14,7 +16,9 @@ namespace DTO_Project.Presentacion
         public ItemCRUD()
         {
             InitializeComponent();
+            cbItem.SelectedIndexChanged += cbItem_SelectedIndexChanged;
             dgItemRead.ReadOnly = true;
+            dgItemCRUD.ReadOnly = true;
             hideAll();
             showRead();
         }
@@ -141,6 +145,100 @@ namespace DTO_Project.Presentacion
 
             hideAll();
             showDelete();
+        }
+
+        public void createItem()
+        {
+            try
+            {
+                string name = txtName.Text;
+                int type = (int)cbElement.SelectedValue;
+                int value = (int)numValue.Value;
+                ItemValidations itemValidations = new ItemValidations();
+                if (itemValidations.ValidateItem(name, type, value, errorProvider1, txtName))
+                {
+                    dataItem dataItem = new dataItem();
+                    dataItem.SaveItem(name, type, value);
+                    MessageBox.Show("Item created successfully.");
+                    showDg();
+                    loadComboBoxes();
+                    cleanAll();
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error creating item: {ex.Message}");
+            }
+        }
+
+        private void btnAddItem_Click(object sender, EventArgs e)
+        {
+            createItem();
+        }
+
+        private void btnUpdateItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+
+                int id = (int)cbItem.SelectedValue;
+                string newName = txtName.Text;
+                int newType = (int)cbElement.SelectedValue;
+                int newValue = (int)numValue.Value;
+                ItemValidations itemValidations = new ItemValidations();
+                if (itemValidations.ValidateItem(newName, newType, newValue, errorProvider1, txtName))
+                {
+                    dataItem dataItem = new dataItem();
+                    dataItem.UpdateItem(id, newName, newType, newValue);
+                    MessageBox.Show("Item updated successfully.");
+                    showDg();
+                    loadComboBoxes();
+                    cleanAll();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error updating item: {ex.Message}");
+            }
+        }
+
+        private void cbItem_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+            if (cbItem.SelectedValue is Item selectedItem)
+            {
+                
+                txtName.Text = selectedItem.Name;
+                DataElement dataElement = new DataElement();
+                Element enemyElement = dataElement.GetAllElements().Find(e => e.Id == selectedItem.Type);
+                cbElement.SelectedIndex = cbElement.FindStringExact(enemyElement?.Name ?? string.Empty);
+                numValue.Value = selectedItem.Value;
+            }
+        }
+
+        private void btnDeleteItem_Click(object sender, EventArgs e)
+        {
+            dataItem dataItem = new dataItem();
+            int id = (int)cbItem.SelectedValue;
+            dataItem.DeleteItem(id);
+            cleanAll();
+        }
+
+        public void cleanAll()
+        {
+            txtName.Text = "";
+            loadComboBoxes();
+            numValue.Value = 1;
+            errorProvider1.Clear();
+            
+            showDg();
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            cleanAll();
         }
     }
 }
