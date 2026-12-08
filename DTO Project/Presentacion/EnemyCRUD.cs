@@ -14,5 +14,10 @@ namespace DTO_Project.Presentacion
         {
             InitializeComponent();
         }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
