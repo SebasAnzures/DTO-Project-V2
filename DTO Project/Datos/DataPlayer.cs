@@ -3,12 +3,13 @@ using DTO_Project.Modelo;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using DTO_Project.Context;
+
 
 namespace DTO_Project.Datos
 {
     internal class DataPlayer
     {
+        // Guardamos un jugador en la base de datos
         public void SavePlayer(Player player)
         {
             using (var context = new AppDbContext())
@@ -17,7 +18,7 @@ namespace DTO_Project.Datos
                 context.SaveChanges();
             }
         }
-
+        // Obtenemos todos los jugadores de la base de datos
         public List<Player> GetAllPlayers()
         {
             using (var context = new AppDbContext())
@@ -25,7 +26,7 @@ namespace DTO_Project.Datos
                 return context.Players.ToList();
             }
         }
-
+        //  Obtenemos un jugador por su ID
         public void UpdatePlayer(string player, int id)
         {
             using (var context = new AppDbContext())

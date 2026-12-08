@@ -8,7 +8,9 @@ namespace DTO_Project.Negocio
 {
     internal class PlayerValidations
     {
+        // Crea una instancia de DataPlayer para acceder a los datos de los jugadores
         DataPlayer dataPlayer = new DataPlayer();
+        // Valida el nombre del jugador asegurándose de que solo contenga letras y espacios
         public static bool ValidatePlayerName(string name)
         {
             
@@ -26,7 +28,7 @@ namespace DTO_Project.Negocio
             }
             return true;
         }
-
+        // Valida un jugador verificando su nombre, estadísticas y unicidad
         public bool ValidatePlayer(Player player, ErrorProvider errorProvider, TextBox txtName, Label lblStats)
         {
             if (!ValidatePlayerName(player.Name))

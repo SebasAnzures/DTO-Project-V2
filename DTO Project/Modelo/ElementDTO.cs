@@ -4,6 +4,7 @@ using System.Text;
 
 namespace DTO_Project.Modelo
 {
+    // Objeto de transferencia de datos (DTO) para representar un elemento en el juego
     public class ElementDTO
     {
         public string Name { get; set; }
