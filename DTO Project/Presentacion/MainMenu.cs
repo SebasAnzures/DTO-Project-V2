@@ -27,6 +27,8 @@ namespace DTO_Project
         // Evento para abrir el formulario de CRUD de jugadores
         private void btnPlayer_Click(object sender, EventArgs e)
         {
+            var existingForm = Application.OpenForms.OfType<PlayerCRUD>().FirstOrDefault();
+            existingForm?.Close();
             PlayerCRUD playerCRUD = new PlayerCRUD();
             playerCRUD.MdiParent = this;
             playerCRUD.Show();
@@ -34,6 +36,8 @@ namespace DTO_Project
         // Evento para abrir el formulario de CRUD de enemigos
         private void btnEnemy_Click(object sender, EventArgs e)
         {
+            var existingForm = Application.OpenForms.OfType<EnemyCRUD>().FirstOrDefault();
+            existingForm?.Close();
             EnemyCRUD enemyCRUD = new EnemyCRUD();
             enemyCRUD.MdiParent = this;
             enemyCRUD.Show();
@@ -41,6 +45,8 @@ namespace DTO_Project
         // Evento para abrir el formulario de CRUD de elementos
         private void btnElement_Click(object sender, EventArgs e)
         {
+            var existingForm = Application.OpenForms.OfType<ElementCRUD>().FirstOrDefault();
+            existingForm?.Close();
             ElementCRUD elementCRUD = new ElementCRUD();
             elementCRUD.MdiParent = this;
             elementCRUD.Show();
