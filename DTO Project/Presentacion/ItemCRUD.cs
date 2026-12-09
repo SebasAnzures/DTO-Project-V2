@@ -11,8 +11,41 @@ using DTO_Project.Negocio;
 
 namespace DTO_Project.Presentacion
 {
-    public partial class ItemCRUD : Form
+    public partial class ItemCRUD : SyncedForm
     {
+        // Se actualiza cuando cambian los objetos o los elementos
+        protected override DataChange WatchedChanges
+        {
+            get { return DataChange.Items | DataChange.Elements; }
+        }
+
+        // Recarga la tabla y los ComboBox visibles cuando cambian los objetos o los elementos, conservando la seleccion actual
+        protected override void OnDataChanged(DataChange change)
+        {
+            // Se conservan las selecciones actuales de los ComboBox
+            int? selectedElementId = cbElement.SelectedValue as int?;
+            int? selectedItemId = cbItem.SelectedValue as int?;
+            if (dgItemRead.Visible)
+            {
+                showRead();
+            }
+            if (dgItemCRUD.Visible)
+            {
+                showDg();
+            }
+            loadElementComboBox();
+            loadItemComboBox();
+            if (selectedElementId.HasValue)
+            {
+                cbElement.SelectedValue = selectedElementId.Value;
+            }
+            if (selectedItemId.HasValue)
+            {
+                cbItem.SelectedValue = selectedItemId.Value;
+            }
+        }
+
+        // Configuracion inicial del formulario: tablas de solo lectura y vista de consulta
         public ItemCRUD()
         {
             InitializeComponent();
@@ -23,6 +56,7 @@ namespace DTO_Project.Presentacion
             showRead();
         }
 
+        // Oculta todos los controles de las vistas de crear, leer, actualizar y eliminar
         public void hideAll()
         {
             dgItemRead.Visible = false;
@@ -42,6 +76,7 @@ namespace DTO_Project.Presentacion
             errorProvider1.Clear();
 
         }
+        // Muestra la tabla de solo lectura con todos los objetos
         public void showRead()
         {
             dgItemRead.Visible = true;
@@ -50,6 +85,7 @@ namespace DTO_Project.Presentacion
             dgItemRead.DataSource = dataItem.translateItem();
         }
 
+        // Muestra la tabla de objetos usada en las vistas de actualizar y eliminar
         public void showDg()
         {
             dgItemCRUD.Visible = true;
@@ -58,6 +94,7 @@ namespace DTO_Project.Presentacion
             dgItemCRUD.DataSource = dataItem.translateItem();
         }
 
+        // Llena el ComboBox de elementos con los elementos de la base de datos
         public void loadElementComboBox()
         {
             cbElement.DataSource = null;
@@ -67,6 +104,7 @@ namespace DTO_Project.Presentacion
             cbElement.ValueMember = "Id";
         }
 
+        // Llena el ComboBox de objetos con los objetos de la base de datos
         public void loadItemComboBox()
         {
             cbItem.DataSource = null;
@@ -76,12 +114,14 @@ namespace DTO_Project.Presentacion
             cbItem.ValueMember = "Id";
         }
 
+        // Recarga los dos ComboBox (elementos y objetos)
         public void loadComboBoxes()
         {
             loadElementComboBox();
             loadItemComboBox();
         }
 
+        // Muestra los controles para crear un objeto
         public void showAdd()
         {
             lbName.Visible = true;
@@ -96,24 +136,28 @@ namespace DTO_Project.Presentacion
             loadComboBoxes();
         }
 
+        // Cambia a la vista de crear objeto
         private void btnCreate_Click(object sender, EventArgs e)
         {
             hideAll();
             showAdd();
         }
 
+        // Cambia a la vista de consultar objetos
         private void btnRead_Click(object sender, EventArgs e)
         {
             hideAll();
             showRead();
         }
 
+        // Cambia a la vista de actualizar objeto
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             hideAll();
             showUpdate();
         }
 
+        // Muestra los controles para actualizar un objeto
         public void showUpdate()
         {
             lbName.Visible = true;
@@ -130,6 +174,7 @@ namespace DTO_Project.Presentacion
             loadComboBoxes();
         }
 
+        // Muestra los controles para eliminar un objeto
         public void showDelete()
         {
             lbUpdateItem.Visible = true;
@@ -140,6 +185,7 @@ namespace DTO_Project.Presentacion
             loadComboBoxes();
         }
 
+        // Cambia a la vista de eliminar objeto
         private void btnDelete_Click(object sender, EventArgs e)
         {
 
@@ -147,6 +193,7 @@ namespace DTO_Project.Presentacion
             showDelete();
         }
 
+        // Valida los datos del formulario y guarda un objeto nuevo en la base de datos
         public void createItem()
         {
             try
@@ -173,11 +220,13 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Evento del boton de guardar un objeto nuevo
         private void btnAddItem_Click(object sender, EventArgs e)
         {
             createItem();
         }
 
+        // Valida los datos y actualiza el objeto seleccionado
         private void btnUpdateItem_Click(object sender, EventArgs e)
         {
             try
@@ -204,6 +253,7 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Al elegir un objeto, copia sus datos a los controles de edicion
         private void cbItem_SelectedIndexChanged(object sender, EventArgs e)
         {
             
@@ -218,6 +268,7 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Elimina el objeto seleccionado de la base de datos
         private void btnDeleteItem_Click(object sender, EventArgs e)
         {
             dataItem dataItem = new dataItem();
@@ -226,6 +277,7 @@ namespace DTO_Project.Presentacion
             cleanAll();
         }
 
+        // Limpia los campos del formulario y recarga los ComboBox
         public void cleanAll()
         {
             txtName.Text = "";
@@ -236,6 +288,7 @@ namespace DTO_Project.Presentacion
             showDg();
         }
 
+        // Evento del boton de limpiar el formulario
         private void btnClear_Click(object sender, EventArgs e)
         {
             cleanAll();

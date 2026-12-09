@@ -81,6 +81,7 @@ namespace DTO_Project.Presentacion
             btnDeleteElement.Visible = false;
         }
 
+        // Muestra los controles para crear un elemento
         public void showCreate()
         {
             hideAll();
@@ -99,6 +100,7 @@ namespace DTO_Project.Presentacion
             dgCRUDShow();
             cbFill();
         }
+        // Muestra los controles para actualizar un elemento
         public void showUpdate()
         {
             hideAll();
@@ -120,6 +122,7 @@ namespace DTO_Project.Presentacion
             cbFill();
         }
 
+        // Muestra los controles para eliminar un elemento
         public void showDelete()
 
 
@@ -133,6 +136,7 @@ namespace DTO_Project.Presentacion
             cbNameFill();
         }
 
+        // Muestra la tabla de elementos usada en las vistas de actualizar y eliminar
         public void dgCRUDShow()
         {
             dgCRUD.Visible = true;
@@ -140,23 +144,27 @@ namespace DTO_Project.Presentacion
             dgCRUD.DataSource = translateID();
         }
 
+        // Cambia a la vista de consultar elementos
         private void btnRead_Click(object sender, EventArgs e)
         {
             hideAll();
             dgIndexShow();
         }
 
+        // Cambia a la vista de actualizar elemento
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             showUpdate();
 
         }
 
+        // Cambia a la vista de eliminar elemento
         private void btnDelete_Click(object sender, EventArgs e)
         {
             showDelete();
         }
 
+        // Llena el ComboBox de nombres con los elementos de la base de datos
         public void cbNameFill()
         {
             List<Element> elements = dataElement.GetAllElements();
@@ -167,6 +175,7 @@ namespace DTO_Project.Presentacion
 
         }
 
+        // Llena el ComboBox de ventaja (contra quien es fuerte) con los elementos de la base de datos
         public void cbAdvantageFill()
         {
             List<Element> elements = dataElement.GetAllElements();
@@ -175,6 +184,7 @@ namespace DTO_Project.Presentacion
             cbAdvantage.ValueMember = "Id";
         }
 
+        // Llena el ComboBox de resistencia con los elementos de la base de datos
         public void cbResistanceFill()
         {
             List<Element> elements = dataElement.GetAllElements();
@@ -183,6 +193,7 @@ namespace DTO_Project.Presentacion
             cbResistance.ValueMember = "Id";
         }
 
+        // Llena el ComboBox de inmunidad con los elementos de la base de datos
         public void cbNullFill()
         {
             List<Element> elements = dataElement.GetAllElements();
@@ -191,6 +202,7 @@ namespace DTO_Project.Presentacion
             cbNull.ValueMember = "Id";
         }
 
+        // Recarga los tres ComboBox de vinculos entre elementos
         public void cbFill()
         {
             cbAdvantageFill();
@@ -199,6 +211,7 @@ namespace DTO_Project.Presentacion
             cbNameFill();
         }
 
+        // Limpia los campos del formulario
         public void cleanAll()
         {
             txtName.Text = "";
@@ -207,6 +220,7 @@ namespace DTO_Project.Presentacion
             cbFill();
         }
 
+        // Al elegir un elemento, muestra sus vinculos de ventaja, resistencia e inmunidad
         private void cbName_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             if (cbName.SelectedItem is Element element)
@@ -217,11 +231,13 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Evento del boton de limpiar el formulario
         private void btnClean_Click(object sender, EventArgs e)
         {
             cleanAll();
         }
 
+        // Valida los datos del formulario y guarda un elemento nuevo en la base de datos
         private void btnAddElement_Click(object sender, EventArgs e)
         {
             try
@@ -249,6 +265,7 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Valida los datos y actualiza el elemento seleccionado
         private void btnUpdateElement_Click(object sender, EventArgs e)
         {
             try
@@ -276,18 +293,24 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Elimina el elemento seleccionado si existe otro al que reasignar sus enemigos y objetos (primero se valida, despues se pide confirmacion).
+        // Los enemigos y objetos no se eliminan: pasan al primer elemento disponible, todo en una sola transaccion (ver DataElement.DeleteElement)
         private void btnDeleteElement_Click(object sender, EventArgs e)
         {
             try
             {
                 errorProvider1.Clear();
-                if (MessageBox.Show("Are you sure you want to delete this element?", "Confirm Delete", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (cbName.SelectedItem is Element selectedElement)
                 {
-                    if (cbName.SelectedItem is Element selectedElement)
+                    if (validations.isElementDeletable(selectedElement.Id, errorProvider1, cbName))
                     {
-                        if (validations.isElementDeletable(selectedElement.Id, errorProvider1, cbName))
+                        Element replacement = dataElement.GetFirstOtherElement(selectedElement.Id)!;
+                        string question = $"Are you sure you want to delete this element?\n\nIts enemies and items will not be deleted: they will be reassigned to \"{replacement.Name}\".";
+                        if (MessageBox.Show(question, "Confirm Delete", MessageBoxButtons.YesNo) == DialogResult.Yes)
                         {
-                            dataElement.DeleteElement(selectedElement.Id);
+                            ElementDeleteResult result = dataElement.DeleteElement(selectedElement.Id);
+                            MessageBox.Show(result.GetMessage(), "Delete element", MessageBoxButtons.OK,
+                                result.Status == ElementDeleteStatus.Success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
                             dgCRUDShow();
                             cbFill();
                             cleanAll();
@@ -301,9 +324,11 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Si no hay ningun elemento en la base de datos, crea los elementos iniciales (Grass, Water y Fire).
+        // Antes se creaban con 3 elementos o menos, pero ahora se puede eliminar hasta dejar uno solo y esos tres se volverian a agregar al abrir el formulario
         public void failSafe()
         {
-            if (!validations.ValidateMinimumElements())
+            if (dataElement.GetAllElements().Count == 0)
             {
                 Element Grass = new Element { Name = "Grass", AdvantageId = 2, ResistanceId = 2, NullId = 1 };
                 Element Water = new Element { Name = "Water", AdvantageId = 3, ResistanceId = 3, NullId = 2 };

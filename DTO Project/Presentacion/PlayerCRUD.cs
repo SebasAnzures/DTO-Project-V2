@@ -14,10 +14,39 @@ using System.Windows.Forms;
 
 namespace DTO_Project.Presentacion
 {
-    public partial class PlayerCRUD : Form
+    public partial class PlayerCRUD : SyncedForm
     {
         //Crea una instance de la clase DataPlayer para acceder a los métodos de la capa de datos
         DataPlayer dataPlayer = new DataPlayer();
+        // Se actualiza cuando cambian los jugadores (por ejemplo, desde otro formulario)
+        protected override DataChange WatchedChanges
+        {
+            get { return DataChange.Players; }
+        }
+
+        // Recarga las tablas y el ComboBox visibles cuando cambian los jugadores, conservando la seleccion actual
+        protected override void OnDataChanged(DataChange change)
+        {
+            if (dataGridView1.Visible)
+            {
+                dgShow();
+            }
+            if (dgUpdate.Visible)
+            {
+                // Se conserva el jugador seleccionado en el ComboBox
+                int? selectedId = cbUPlayer.SelectedValue as int?;
+                cbUPlayer.DataSource = new DataPlayer().GetAllPlayers();
+                cbUPlayer.DisplayMember = "Name";
+                cbUPlayer.ValueMember = "Id";
+                if (selectedId.HasValue)
+                {
+                    cbUPlayer.SelectedValue = selectedId.Value;
+                }
+                dgUpdate.DataSource = null;
+                dgUpdate.DataSource = new DataPlayer().GetAllPlayers();
+                OrderDGUpdate();
+            }
+        }
         //Configuracion inicial del formulario
         public PlayerCRUD()
         {
@@ -127,6 +156,7 @@ namespace DTO_Project.Presentacion
                 {
                     Name = txtCName.Text,
                     Hp = (int)numCHp.Value,
+                    MaxHp = (int)numCHp.Value,
                     Atk = (int)numCAtk.Value,
                     Def = (int)numCDef.Value,
                     Nivel = 1,
@@ -205,22 +235,24 @@ namespace DTO_Project.Presentacion
             cleanAdd();
 
         }
-        //Limpia los campos del formulario de actualización de jugador
+        //Elimina al jugador seleccionado (no se permite si el jugador esta en una batalla)
         private void btnDDelete_Click(object sender, EventArgs e)
         {
             try
             {
+                if (cbUPlayer.SelectedValue is int selectedPlayerId && BattleSession.IsInBattle(selectedPlayerId))
+                {
+                    MessageBox.Show("This player is in a battle and cannot be deleted.", "Delete player", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
                 if (MessageBox.Show("Are you sure you want to delete this player?", "Confirm Delete", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     int id = (int)cbUPlayer.SelectedValue;
                     var playerToDelete = new DataPlayer().GetAllPlayers().FirstOrDefault(p => p.Id == id);
                     if (playerToDelete != null)
                     {
-                        using (var context = new DTO_Project.Context.AppDbContext())
-                        {
-                            context.Players.Remove(playerToDelete);
-                            context.SaveChanges();
-                        }
+                        // Elimina al jugador y su inventario, y avisa a los demas formularios
+                        dataPlayer.DeletePlayer(playerToDelete.Id);
                         MessageBox.Show("Player deleted successfully!");
                         cleanUpdate();
                     }

@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Text;
 using DTO_Project.Context;
 using DTO_Project.Modelo;
+using DTO_Project.Negocio;
 
 namespace DTO_Project.Datos
 {
     internal class dataItem
     {
+        // Obtenemos todos los objetos de la base de datos
         public List<Item> GetItems()
         {
             using (var context = new AppDbContext())
@@ -17,6 +19,7 @@ namespace DTO_Project.Datos
             }
         }
 
+        // Obtenemos los objetos con el nombre de su elemento en lugar de su Id (para mostrarlos en las tablas)
         public List<ItemDTO> translateItem()
         {
             using (var context = new AppDbContext())
@@ -38,6 +41,7 @@ namespace DTO_Project.Datos
             }
         }
 
+        // Guardamos un objeto nuevo en la base de datos
         public void SaveItem(string name, int type, int value)
         {
             using (var context = new AppDbContext())
@@ -50,9 +54,11 @@ namespace DTO_Project.Datos
                 };
                 context.Items.Add(item);
                 context.SaveChanges();
+                DataSync.Notify(DataChange.Items);
             }
         }
 
+        // Actualizamos el nombre, elemento y valor de un objeto
         public void UpdateItem(int id, string name, int type, int value)
         {
             using (var context = new AppDbContext())
@@ -64,10 +70,12 @@ namespace DTO_Project.Datos
                     item.Type = type;
                     item.Value = value;
                     context.SaveChanges();
+                    DataSync.Notify(DataChange.Items);
                 }
             }
         }
 
+        // Eliminamos un objeto de la base de datos
         public void DeleteItem(int id)
         {
             using (var context = new AppDbContext())
@@ -75,8 +83,11 @@ namespace DTO_Project.Datos
                 var item = context.Items.Find(id);
                 if (item != null)
                 {
+                    // Quitamos el objeto de los inventarios para no dejar registros huerfanos
+                    context.Inventarios.RemoveRange(context.Inventarios.Where(i => i.ItemId == id));
                     context.Items.Remove(item);
                     context.SaveChanges();
+                    DataSync.Notify(DataChange.Items | DataChange.Inventory);
                 }
             }
         }

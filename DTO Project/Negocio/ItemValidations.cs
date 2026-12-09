@@ -7,6 +7,7 @@ namespace DTO_Project.Negocio
     internal class ItemValidations
     {
 
+        // Valida el nombre, el tipo y el valor de un objeto; si algo es invalido marca el error y lanza ArgumentException
         public bool ValidateItem(string name, int type, int value, ErrorProvider errorProvider, TextBox textBox)
         {
             if (string.IsNullOrWhiteSpace(name))

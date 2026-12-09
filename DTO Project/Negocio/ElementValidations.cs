@@ -8,6 +8,7 @@ namespace DTO_Project.Negocio
 {
     internal class ElementValidations
     {
+        // Valida que el nombre del elemento no este vacio y tenga al menos 3 caracteres
         public bool ValidateElementName(string name)
         {
             // Validar que el nombre no esté vacío y tenga al menos 3 caracteres
@@ -25,6 +26,7 @@ namespace DTO_Project.Negocio
             }
             return true;
         }
+        // Comprueba que haya mas de 3 elementos. Ya no se usa para eliminar (ahora basta con que exista otro elemento al que reasignar, ver isElementDeletable)
         public bool ValidateMinimumElements()
         {
             DataElement dataElement = new DataElement();
@@ -37,6 +39,8 @@ namespace DTO_Project.Negocio
             return true;
         }
 
+        // Version anterior de la desvinculacion: ya no se llama al eliminar. Ahora DataElement.DeleteElement desvincula y reasigna todo
+        // dentro de una sola transaccion, asi no se modifica nada si la eliminacion no llega a hacerse. Deja sin vinculo (apuntando a si mismos) a los elementos que tenian el indicado como ventaja, resistencia o inmunidad; siempre devuelve true
         public bool unlinkElement(int elementId)
         {
             DataElement dataElement = new DataElement();
@@ -62,6 +66,7 @@ namespace DTO_Project.Negocio
             }
             return true; // El elemento no está vinculado a ningún otro elemento
         }
+        // Valida un elemento (nombre) y marca el error en el formulario si no es valido
         public bool isElementValid(Element element, ErrorProvider errorProvider, TextBox txtName)
         {
             if (!ValidateElementName(element.Name))
@@ -72,20 +77,18 @@ namespace DTO_Project.Negocio
             return true;
         }
 
+        // Indica si se puede eliminar un elemento y marca el error en el formulario si no.
+        // Solo se impide si no existe ningun otro elemento: los enemigos y objetos del elemento eliminado se reasignan al primero disponible.
+        // Esta comprobacion no modifica nada; la eliminacion y la reasignacion las hace DataElement.DeleteElement en una transaccion
         public bool isElementDeletable(int elementId, ErrorProvider errorProvider, ComboBox cbName)
         {
             DataElement dataElement = new DataElement();
-            if (!ValidateMinimumElements())
+            if (dataElement.GetFirstOtherElement(elementId) == null)
             {
-                errorProvider.SetError(cbName, $"Cannot delete this element because there must be at least 3 elements in the system. \n Current amount of elements: {dataElement.GetAllElements().Count}");
-                throw new InvalidOperationException("Cannot delete this element because there must be at least 3 elements in the system.");
+                string message = new ElementDeleteResult { Status = ElementDeleteStatus.NoReplacement }.GetMessage();
+                errorProvider.SetError(cbName, message);
+                throw new InvalidOperationException(message);
             }
-            if (!unlinkElement(elementId))
-            {
-                errorProvider.SetError(cbName, "Cannot delete this element because it is linked to other elements.");
-                throw new InvalidOperationException("Cannot delete this element because it is linked to other elements.");
-            }
-            
             return true;
         }
     }

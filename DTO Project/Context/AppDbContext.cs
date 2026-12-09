@@ -15,11 +15,16 @@ namespace DTO_Project.Context
         public DbSet<Item> Items { get; set; }
         public DbSet<Inventario> Inventarios { get; set; }
         public DbSet<Moves> Moves { get; set; }
+        // Cadena de conexion. Es estatica para que las pruebas de Debug puedan apuntar a una base temporal
+        public static string ConnectionString { get; set; } = "Data Source=rpg.db";
+
+        // Configura la conexion a SQLite con la cadena de conexion actual
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source=rpg.db");
+            optionsBuilder.UseSqlite(ConnectionString);
         }
 
+        // Configura el modelo: Player y Enemy comparten la tabla Characters con una columna discriminadora (CharType)
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

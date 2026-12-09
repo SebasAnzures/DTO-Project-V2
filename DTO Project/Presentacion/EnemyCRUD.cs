@@ -11,8 +11,38 @@ using DTO_Project.Negocio;
 
 namespace DTO_Project.Presentacion
 {
-    public partial class EnemyCRUD : Form
+    public partial class EnemyCRUD : SyncedForm
     {
+        // Se actualiza cuando cambian los enemigos o los elementos (el elemento se muestra por nombre)
+        protected override DataChange WatchedChanges
+        {
+            get { return DataChange.Enemies | DataChange.Elements; }
+        }
+
+        // Recarga la tabla y los ComboBox visibles cuando cambian los enemigos o los elementos
+        protected override void OnDataChanged(DataChange change)
+        {
+            if (dgEnemyIndex.Visible)
+            {
+                showRead();
+            }
+            if (dgEnemyCUD.Visible)
+            {
+                showDg();
+            }
+            if ((change & DataChange.Elements) != DataChange.None)
+            {
+                // Solo se recarga la lista de elementos conservando la seleccion; los campos que el usuario esta editando no se tocan
+                int? selectedElementId = cbElement.SelectedValue as int?;
+                loadElements();
+                if (selectedElementId.HasValue)
+                {
+                    cbElement.SelectedValue = selectedElementId.Value;
+                }
+            }
+        }
+
+        // Configuracion inicial del formulario: tablas de solo lectura y vista de consulta
         public EnemyCRUD()
         {
             InitializeComponent();
@@ -22,12 +52,14 @@ namespace DTO_Project.Presentacion
             showRead();
         }
 
+        // Cambia a la vista de crear enemigo
         private void btnAdd_Click(object sender, EventArgs e)
         {
             hideAll();
             showCreate();
         }
 
+        // Oculta todos los controles de las vistas de crear, leer, actualizar y eliminar
         public void hideAll()
         {
             dgEnemyIndex.Visible = false;
@@ -52,6 +84,7 @@ namespace DTO_Project.Presentacion
             errorProvider1.Clear();
         }
 
+        // Muestra la tabla de solo lectura con todos los enemigos
         public void showRead()
         {
             dgEnemyIndex.Visible = true;
@@ -63,6 +96,7 @@ namespace DTO_Project.Presentacion
             dgEnemyIndex.Columns["Element"].DisplayIndex = 1;
         }
 
+        // Muestra los controles para crear un enemigo
         public void showCreate()
         {
             lbAtk.Visible = true;
@@ -83,6 +117,7 @@ namespace DTO_Project.Presentacion
             loadComboBoxes();
         }
 
+        // Muestra la tabla de enemigos usada en las vistas de actualizar y eliminar
         public void showDg()
         {
             dgEnemyCUD.Visible = true;
@@ -94,6 +129,7 @@ namespace DTO_Project.Presentacion
             dgEnemyCUD.Columns["Element"].DisplayIndex = 1;
         }
 
+        // Valida los datos del formulario y guarda un enemigo nuevo en la base de datos
         private void btnAddEnemy_Click(object sender, EventArgs e)
         {
             try
@@ -124,12 +160,14 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Cambia a la vista de consultar enemigos
         private void btnRead_Click(object sender, EventArgs e)
         {
             hideAll();
             showRead();
         }
 
+        // Muestra los controles para actualizar un enemigo
         public void showUpdate()
         {
             lbAtk.Visible = true;
@@ -151,12 +189,14 @@ namespace DTO_Project.Presentacion
             loadComboBoxes();
         }
 
+        // Cambia a la vista de actualizar enemigo
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             hideAll();
             showUpdate();
         }
 
+        // Muestra los controles para eliminar un enemigo
         public void showDelete()
         {
             btnDeleteEnemy.Visible = true;
@@ -166,12 +206,14 @@ namespace DTO_Project.Presentacion
             loadComboBoxes();
         }
 
+        // Cambia a la vista de eliminar enemigo
         private void btnDelete_Click(object sender, EventArgs e)
         {
             hideAll();
             showDelete();
         }
 
+        // Llena el ComboBox de elementos con los elementos de la base de datos
         public void loadElements()
         {
             DataElement dataElement = new DataElement();
@@ -181,6 +223,7 @@ namespace DTO_Project.Presentacion
             cbElement.ValueMember = "Id";
         }
 
+        // Llena el ComboBox de enemigos con los enemigos de la base de datos
         public void loadEnemies()
         {
             DataEnemy dataEnemy = new DataEnemy();
@@ -190,12 +233,14 @@ namespace DTO_Project.Presentacion
             cbEnemy.ValueMember = "Id";
         }
 
+        // Recarga los dos ComboBox (elementos y enemigos)
         public void loadComboBoxes()
         {
             loadElements();
             loadEnemies();
         }
 
+        // Al elegir un enemigo, copia sus datos a los controles de edicion
         private void cbEnemy_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbEnemy.SelectedItem is Enemy selectedEnemy)
@@ -214,6 +259,7 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Limpia los campos del formulario
         public void cleanAll()
         {
             txtName.Text = "";
@@ -225,11 +271,13 @@ namespace DTO_Project.Presentacion
             errorProvider1.Clear();
         }
 
+        // Evento del boton de limpiar el formulario
         private void btnClean_Click(object sender, EventArgs e)
         {
             cleanAll();
         }
 
+        // Valida los datos y actualiza el enemigo seleccionado
         private void btnUpdateEnemy_Click(object sender, EventArgs e)
         {
             try
@@ -257,6 +305,7 @@ namespace DTO_Project.Presentacion
             }
         }
 
+        // Pide confirmacion y elimina el enemigo seleccionado si se puede (siempre debe quedar al menos uno)
         private void btnDeleteEnemy_Click(object sender, EventArgs e)
         {
             DataEnemy dataEnemy = new DataEnemy();

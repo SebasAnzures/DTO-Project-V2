@@ -37,6 +37,7 @@
             btnElement = new Button();
             btnEnemy = new Button();
             btnPlayer = new Button();
+            lbActivePlayer = new Label();
             SuspendLayout();
             // 
             // btnExit
@@ -57,6 +58,7 @@
             btnStats.TabIndex = 14;
             btnStats.Text = "Stats";
             btnStats.UseVisualStyleBackColor = true;
+            btnStats.Click += btnStats_Click;
             // 
             // btnShop
             // 
@@ -66,6 +68,7 @@
             btnShop.TabIndex = 15;
             btnShop.Text = "Shop";
             btnShop.UseVisualStyleBackColor = true;
+            btnShop.Click += btnShop_Click;
             // 
             // btnBattle
             // 
@@ -75,6 +78,7 @@
             btnBattle.TabIndex = 16;
             btnBattle.Text = "Battle!";
             btnBattle.UseVisualStyleBackColor = true;
+            btnBattle.Click += btnBattle_Click;
             // 
             // btnInventory
             // 
@@ -126,11 +130,22 @@
             btnPlayer.UseVisualStyleBackColor = true;
             btnPlayer.Click += btnPlayer_Click;
             // 
+            // lbActivePlayer
+            // 
+            lbActivePlayer.BorderStyle = BorderStyle.FixedSingle;
+            lbActivePlayer.Location = new Point(12, 12);
+            lbActivePlayer.Name = "lbActivePlayer";
+            lbActivePlayer.Size = new Size(300, 56);
+            lbActivePlayer.TabIndex = 22;
+            lbActivePlayer.Text = "Active player: none";
+            lbActivePlayer.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // MainMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1904, 1041);
+            Controls.Add(lbActivePlayer);
             Controls.Add(btnPlayer);
             Controls.Add(btnEnemy);
             Controls.Add(btnElement);
@@ -162,5 +177,6 @@
         private Button btnElement;
         private Button btnEnemy;
         private Button btnPlayer;
+        private Label lbActivePlayer;
     }
 }

@@ -158,6 +158,9 @@ namespace DTO_Project.Migrations
                     b.Property<int>("Gold")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("MaxHp")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Nivel")
                         .HasColumnType("INTEGER");
 

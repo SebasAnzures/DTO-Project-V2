@@ -29,22 +29,32 @@
         private void InitializeComponent()
         {
             dgInventory = new DataGridView();
+            lbPlayer = new Label();
             ((System.ComponentModel.ISupportInitialize)dgInventory).BeginInit();
             SuspendLayout();
             // 
             // dgInventory
             // 
             dgInventory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgInventory.Location = new Point(12, 12);
+            dgInventory.Location = new Point(12, 45);
             dgInventory.Name = "dgInventory";
-            dgInventory.Size = new Size(500, 477);
+            dgInventory.Size = new Size(500, 444);
             dgInventory.TabIndex = 0;
+            // 
+            // lbPlayer
+            // 
+            lbPlayer.AutoSize = true;
+            lbPlayer.Location = new Point(12, 15);
+            lbPlayer.Name = "lbPlayer";
+            lbPlayer.Size = new Size(0, 15);
+            lbPlayer.TabIndex = 1;
             // 
             // Inventory
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(524, 501);
+            Controls.Add(lbPlayer);
             Controls.Add(dgInventory);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "Inventory";
@@ -57,5 +67,6 @@
         #endregion
 
         private DataGridView dgInventory;
+        private Label lbPlayer;
     }
 }

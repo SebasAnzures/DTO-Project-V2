@@ -41,6 +41,12 @@ namespace DTO_Project.Negocio
                 errorProvider.SetError(lblStats, "Invalid player stats. HP, ATK, and DEF must be non-negative.");
                 throw new ArgumentException("Invalid player stats. HP, ATK, and DEF must be non-negative.");
             }
+            if (player.Alive && player.Hp < 1)
+            {
+                // Un jugador vivo sin vida seria un jugador muerto: la muerte permanente exige al menos 1 punto de vida
+                errorProvider.SetError(lblStats, "Invalid player stats. A new player needs at least 1 HP.");
+                throw new ArgumentException("Invalid player stats. A new player needs at least 1 HP.");
+            }
             
             if (dataPlayer.GetAllPlayers().Exists(p => p.Name.Equals(player.Name, StringComparison.OrdinalIgnoreCase)))
             {
